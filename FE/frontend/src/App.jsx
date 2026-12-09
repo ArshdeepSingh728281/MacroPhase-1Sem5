@@ -10,12 +10,7 @@ import Questionnaire from './pages/Questionnaire.jsx'
 function App() {
   return (
     <>
-      {/* <nav aria-label="Pages">
-        <Link to="/index">index</Link>{' '}
-        <Link to="/my-meals">my-meals</Link>{' '}
-        <Link to="/search-foods">search-foods</Link>{' '}
-        <Link to="/profile">profile</Link>
-      </nav> */}
+      
       <main>
         <Routes>
           <Route path="/" element={<Index />} />

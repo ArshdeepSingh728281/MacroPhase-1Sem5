@@ -117,10 +117,10 @@ Users can manage:
 
 | Technology    | Purpose                                |
 | ------------- | -------------------------------------- |
-| HTML5         | Website structure                      |
-| CSS3          | Styling, layouts and animations        |
+| React         | Website structure                      |
+| Tailwind      | Styling, layouts and animations        |
 | JavaScript    | Dynamic functionality and interactions |
-| Local Storage | Client-side data management            |
+| MongoDB       | Client-side data management            |
 
 ---
 
@@ -151,19 +151,16 @@ git clone https://github.com/yourusername/macroverse.git](https://github.com/Ars
 
 ```bash
 cd MacroPhase-1Sem5
+cd frontend
 ```
 
 ### 3. Open the project
 
-Open:
-
+run these commands
 ```
-index.html
+npm i
+npm run dev
 ```
-
-in your browser.
-
-No additional dependencies are required.
 
 ---
 

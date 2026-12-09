@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-const API_BASE = "https://macrophase-1sem5.onrender.com/api";
+const API_BASE = "https://macroverse-backend-41au.onrender.com/api";
 
 async function apiRequest(path, options = {}) {
   const token = window.localStorage.getItem("mv_token");

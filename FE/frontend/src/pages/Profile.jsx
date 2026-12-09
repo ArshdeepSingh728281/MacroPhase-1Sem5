@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const API_BASE = String(
-  window.MV_API_BASE || "https://macrophase-1sem5.onrender.com/api"
+  window.MV_API_BASE || "https://macroverse-backend-41au.onrender.com/api"
 ).replace(/\/+$/, "");
 
 async function apiRequest(path, options = {}) {

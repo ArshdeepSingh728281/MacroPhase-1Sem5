@@ -1,4 +1,16 @@
 import React, { useEffect, useMemo, useState } from "react";
+import Footer from "../components/footer.jsx";
+import Header from "../components/header.jsx";
+import IndexAlgorithmicSection from "../components/indexAlgorithmicSection.jsx";
+import IndexAuthModal from "../components/indexAuthModal.jsx";
+import IndexBodyTypeSection from "../components/indexBodyTypeSection.jsx";
+import IndexCallToActionSection from "../components/indexCallToActionSection.jsx";
+import IndexFoodRegistrySection from "../components/indexFoodRegistrySection.jsx";
+import IndexHeroSection from "../components/indexHeroSection.jsx";
+import IndexHowItWorksSection from "../components/indexHowItWorksSection.jsx";
+import IndexMacroBreakdownSection from "../components/indexMacroBreakdownSection.jsx";
+import IndexMealPrepSection from "../components/indexMealPrepSection.jsx";
+import IndexWorkoutSection from "../components/indexWorkoutSection.jsx";
 
 // MacroVerse homepage + authentication.
 // Keep your existing css/style.css file: this component intentionally reuses
@@ -6,8 +18,8 @@ import React, { useEffect, useMemo, useState } from "react";
 
 const API_BASE = String(
   typeof window !== "undefined"
-    ? window.MV_API_BASE || "https://macrophase-1sem5.onrender.com/api"
-    : "https://macrophase-1sem5.onrender.com/api"
+    ? window.MV_API_BASE || "https://macroverse-backend-41au.onrender.com/api"
+    : "https://macroverse-backend-41au.onrender.com/api"
 ).replace(/\/+$/, "");
 
 async function apiRequest(path, options = {}) {
@@ -200,87 +212,6 @@ const prepCards = [
   },
 ];
 
-function SectionHeader({ badge, title, description, orange = false }) {
-  return (
-    <div className="section-header reveal">
-      <span className={`badge${orange ? " badge-orange" : ""}`}>{badge}</span>
-      <h2 className="animate-text">{title}</h2>
-      <p className="animate-p">{description}</p>
-    </div>
-  );
-}
-
-function Graphic({ type }) {
-  if (type === "combination") {
-    return (
-      <div className="combinator-graphic">
-        <div className="macro-node">PRO<span>40g</span></div>
-        <div className="combine-plus">+</div>
-        <div className="macro-node">CARB<span>50g</span></div>
-        <div className="combine-equals">=</div>
-        <div className="macro-node macro-result">MEAL<span>#104</span></div>
-      </div>
-    );
-  }
-
-  if (type === "filter") {
-    return (
-      <div className="filter-graphic">
-        <div className="filter-tag-row">
-          <span className="filter-tag tag-active">✓ HIGH PROTEIN</span>
-          <span className="filter-tag tag-active">✓ VEGAN</span>
-        </div>
-        <div className="filter-tag-row">
-          <span className="filter-tag tag-inactive">✕ KETO</span>
-          <span className="filter-tag tag-active">✓ GLUTEN-FREE</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="slider-graphic">
-      <div className="slider-track-wrap">
-        <div className="slider-fill" />
-        <div className="slider-handle" />
-      </div>
-      <div className="slider-labels">
-        <span>±1% STRICT</span>
-        <span className="active-val">±5% OPTIMAL</span>
-        <span>±15% FLEX</span>
-      </div>
-    </div>
-  );
-}
-
-function ImageFeatureCard({ item }) {
-  return (
-    <article
-      className="glass-panel feature-card reveal"
-      style={{ padding: 0, overflow: "hidden" }}
-    >
-      <img
-        src={item.image}
-        alt={item.alt}
-        style={{ width: "100%", height: 180, objectFit: "cover" }}
-        loading="lazy"
-      />
-      <div style={{ padding: "1.75rem" }}>
-        {item.badge && (
-          <span
-            className={`badge ${item.badgeClass}`}
-            style={{ marginBottom: "0.5rem" }}
-          >
-            {item.badge}
-          </span>
-        )}
-        <h3>{item.title}</h3>
-        <p>{item.description}</p>
-      </div>
-    </article>
-  );
-}
-
 function Index() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -303,7 +234,7 @@ function Index() {
     // Keep compatibility with the original global API configuration.
     if (typeof window !== "undefined") {
       window.MV_API_BASE =
-        window.MV_API_BASE || "https://macrophase-1sem5.onrender.com/api";
+        window.MV_API_BASE || "https://macroverse-backend-41au.onrender.com/api";
       window.MV_API = MV_API;
       window.MV_AUTH = {
         show: () => setIsAuthOpen(true),
@@ -490,318 +421,40 @@ function Index() {
 
   return (
     <>
-      <header className="navbar">
-        <a href="/index" className="logo">
-          MACRO<span>VERSE</span>
-        </a>
-
-        <nav className="nav-links">
-          <a href="/index" className="active nav-btn">HOME</a>
-          <a
-            href="/my-meals"
-            className="nav-btn protected-link"
-            onClick={handleProtectedClick}
-          >
-            MY MEALS
-          </a>
-          <a href="/search-foods" className="nav-btn">ALL FOODS</a>
-          <a href="/profile" onClick={handleProtectedClick} className="nav-btn">PROFILE</a>
-        </nav>
-
-        <div className="auth-group">
-          {userEmail && (
-            <span className="user-display">
-              USER: {userEmail.toUpperCase()}
-            </span>
-          )}
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={handleAuthButton}
-          >
-            {isLoggedIn ? "LOGOUT" : "SIGN IN / SIGN UP"}
-          </button>
-        </div>
-      </header>
+      <Header
+        handleProtectedClick={handleProtectedClick}
+        userEmail={userEmail}
+        handleAuthButton={handleAuthButton}
+        isLoggedIn={isLoggedIn}
+      />
 
       <main className="container">
-        {/* SECTION 1: HERO */}
-        <section
-          className="hero-card glass-panel reveal"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(255, 255, 255, 0.95) 40%, rgba(255, 255, 255, 0.75) 100%), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat",
-          }}
-        >
-          <span className="badge badge-orange">REVERSE MACRO ENGINE</span>
-          <h1 className="animate-text">
-            HIT YOUR MACROS. <br />
-            <span className="highlight">NO GUESSWORK.</span>
-          </h1>
-          <p className="animate-p">
-            Set your target calories and protein/carb/fat split. MacroVerse
-            calculates real food combinations that land precisely within your
-            tolerance band.
-          </p>
-          <div className="hero-actions">
-            <a
-              href="my-meals.html"
-              className="btn btn-primary btn-lg protected-link"
-              onClick={handleProtectedClick}
-            >
-              ADD A MEAL PLANNER
-            </a>
-            <a href="search-foods.html" className="btn btn-secondary btn-lg">
-              SEARCH FOODS
-            </a>
-          </div>
-        </section>
-
-        {/* SECTION 2: ALGORITHMIC SUGGESTIONS */}
-        <section className="section-padding">
-          <SectionHeader
-            badge="ALGORITHMIC SUGGESTIONS"
-            title="SUGGESTS YOUR CHOICES"
-            description="The system evaluates your preferences and builds meal sets customized to your daily nutrition needs."
-          />
-          <div className="features-grid">
-            {featureCards.map((item) => (
-              <article
-                className="glass-panel feature-card reveal"
-                style={{ position: "relative", overflow: "hidden" }}
-                key={item.number}
-              >
-                <div className="graphic-container">
-                  <Graphic type={item.graphic} />
-                </div>
-                <div className="feature-icon">{item.number}</div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* SECTION 3: FOOD DATABASE */}
-        <section className="section-padding">
-          <div
-            className="counter-banner reveal"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.8) 100%), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat",
-            }}
-          >
-            <div>
-              <div className="counter-number">
-                <span id="food-counter">{foodCount}</span>+
-              </div>
-              <p style={{ textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 700 }}>
-                Verified Food Registry
-              </p>
-            </div>
-            <div className="counter-text">
-              <h3 className="animate-text">EXPANSIVE NUTRITION DATABASE</h3>
-              <p className="animate-p">
-                Access macro profiles covering whole foods, complex items, and
-                sports nutrition essentials.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4: MACRO BREAKDOWN */}
-        <section className="section-padding">
-          <SectionHeader
-            badge="MACRO MATRIX"
-            title="PRECISION NUTRIENT TARGETING"
-            description="Engineered macronutrient balances optimized for cellular repair, metabolic efficiency, and glycogen replenishment."
-            orange
-          />
-          <div className="features-grid">
-            {macroCards.map((item) => (
-              <ImageFeatureCard item={item} key={item.title} />
-            ))}
-          </div>
-        </section>
-
-        {/* SECTION 5: BODY TYPE ADAPTATION */}
-        <section className="section-padding">
-          <SectionHeader
-            badge="TARGETING"
-            title="ACCORDING TO YOUR BODY TYPE"
-            description="Tailored macro splits engineered specifically for your body composition targets."
-          />
-          <div className="bodytype-grid">
-            {bodyTypes.map((item) => (
-              <article
-                key={item.name}
-                className={`glass-panel bodytype-card reveal${item.highlighted ? " highlight-card" : ""}`}
-                style={{
-                  background: `linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, ${
-                    item.highlighted ? "rgba(255, 247, 237, 0.9)" : "rgba(255, 255, 255, 0.85)"
-                  } 100%), url('${item.image}') center/cover no-repeat`,
-                }}
-              >
-                <span className={`badge${item.highlighted ? " badge-orange" : ""}`}>
-                  {item.name}
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* SECTION 6: WORKOUT & PERFORMANCE */}
-        <section className="section-padding">
-          <SectionHeader
-            badge="ATHLETIC SYNERGY"
-            title="FUEL FOR HIGH PERFORMANCE"
-            description="Aligning macro timing with training volume for strength, hypertrophy, and athletic endurance."
-          />
-          <div className="features-grid">
-            {workoutCards.map((item) => (
-              <ImageFeatureCard item={item} key={item.title} />
-            ))}
-          </div>
-        </section>
-
-        {/* SECTION 7: HOW IT WORKS */}
-        <section className="section-padding">
-          <SectionHeader
-            badge="WORKFLOW"
-            title="HOW IT WORKS"
-            description="Three straightforward steps to hit your daily macro targets."
-          />
-          <div className="steps-grid">
-            {steps.map((item) => (
-              <article className="glass-panel step-card reveal" key={item.number}>
-                <div className="step-num">{item.number}</div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* SECTION 8: MEAL PREP */}
-        <section className="section-padding">
-          <SectionHeader
-            badge="MEAL ARCHITECTURE"
-            title="PREPARATION & BATCH TRACKING"
-            description="Streamline cooking schedules with meal configurations built for real-world prep containers."
-            orange
-          />
-          <div className="features-grid">
-            {prepCards.map((item) => (
-              <ImageFeatureCard item={item} key={item.title} />
-            ))}
-          </div>
-        </section>
-
-        {/* SECTION 9: CALL TO ACTION */}
-        <section className="section-padding">
-          <div
-            className="glass-panel download-banner reveal"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 247, 237, 0.96) 100%), url('https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat",
-            }}
-          >
-            <h2 className="animate-text">USE THIS &amp; YOUR MEALS ARE SORTED</h2>
-            <p className="animate-p">
-              Save MacroVerse to your home screen or desktop. Seamless local
-              storage tracking without cloud latency.
-            </p>
-            <div className="app-buttons">
-              <a
-                href="my-meals.html"
-                className="btn btn-primary btn-lg protected-link"
-                onClick={handleProtectedClick}
-              >
-                ADD A MEAL PLANNER NOW
-              </a>
-            </div>
-          </div>
-        </section>
+        <IndexHeroSection handleProtectedClick={handleProtectedClick} />
+        <IndexAlgorithmicSection cards={featureCards} />
+        <IndexFoodRegistrySection foodCount={foodCount} />
+        <IndexMacroBreakdownSection cards={macroCards} />
+        <IndexBodyTypeSection bodyTypes={bodyTypes} />
+        <IndexWorkoutSection cards={workoutCards} />
+        <IndexHowItWorksSection steps={steps} />
+        <IndexMealPrepSection cards={prepCards} />
+        <IndexCallToActionSection
+          handleProtectedClick={handleProtectedClick}
+        />
       </main>
 
-      <footer className="footer">
-        MACROVERSE &copy; 2026 | PRECISION REVERSE MACRO CALCULATOR
-      </footer>
+      <Footer />
 
-      {/* AUTH MODAL */}
-      {isAuthOpen && (
-        <div
-          id="auth-modal"
-          className="modal-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeAuth();
-          }}
-        >
-          <div
-            className="modal-content glass-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="auth-title"
-          >
-            <button
-              type="button"
-              className="modal-close"
-              aria-label="Close sign in dialog"
-              onClick={closeAuth}
-              disabled={isSubmitting}
-            >
-              &times;
-            </button>
-            <div className="modal-header">
-              <h3 id="auth-title">ACCOUNT ACCESS</h3>
-              <p>Sign in to unlock the Meal Planner engine.</p>
-            </div>
-
-            <form id="auth-form" onSubmit={handleAuthSubmit}>
-              <div className="form-group">
-                <label htmlFor="auth-user">USERNAME / EMAIL</label>
-                <input
-                  type="text"
-                  id="auth-user"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="USER@macroverse.io"
-                  autoComplete="username"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="auth-pass">PASSWORD</label>
-                <input
-                  type="password"
-                  id="auth-pass"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder="••••••••"
-                  autoComplete="current-password"
-                  required
-                />
-              </div>
-
-              {authError && (
-                <p className="auth-error" role="alert">
-                  {authError}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                className="btn btn-primary btn-full"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "PLEASE WAIT..." : "SIGN IN / SIGN UP"}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      <IndexAuthModal
+        isOpen={isAuthOpen}
+        onClose={closeAuth}
+        isSubmitting={isSubmitting}
+        email={email}
+        setEmail={setEmail}
+        password={password}
+        setPassword={setPassword}
+        authError={authError}
+        onSubmit={handleAuthSubmit}
+      />
     </>
   );
 }
